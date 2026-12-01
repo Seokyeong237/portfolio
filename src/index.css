@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme tokens as RGB channels so Tailwind alpha modifiers (text-fg/60) work */
+  :root {
+    --bg: 13 13 13;        /* #0d0d0d */
+    --surface: 20 20 20;   /* #141414 */
+    --border: 29 29 29;    /* #1d1d1d */
+    --fg: 255 255 255;     /* text */
+    --muted: 179 179 179;  /* ~0.7 white */
+    --accent: 158 235 33;  /* #9eeb21 */
+    --accent-hover: 123 191 18; /* darker lime for hover */
+    --accent-fg: 13 13 13; /* text on accent buttons */
+  }
+
+  [data-theme='light'] {
+    --bg: 247 247 247;     /* #f7f7f7 */
+    --surface: 255 255 255;
+    --border: 224 224 224; /* #e0e0e0 */
+    --fg: 17 17 17;        /* near-black text */
+    --muted: 90 90 90;     /* #5a5a5a */
+    --accent: 77 124 15;   /* #4d7c0f — darker lime for contrast on light */
+    --accent-hover: 56 93 11; /* darker still for hover */
+    --accent-fg: 247 247 247;
+  }
+
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Keyboard focus — visible accent ring (shows on keyboard nav, not mouse clicks) */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@keyframes borderspin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes netspin {
+  to { transform: rotate(360deg); }
+}
+@keyframes netflow {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes netpulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.net-spin { animation: netspin 90s linear infinite; }
+.net-flow { animation: netflow 6s linear infinite; }
+.net-pulse { animation: netpulse 6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .net-spin, .net-flow, .net-pulse { animation: none; }
+}
